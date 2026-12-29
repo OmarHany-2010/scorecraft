@@ -104,3 +104,49 @@ test('refreshed visual system uses a warm neutral palette and reduces motion eff
   assert.match(html, /const reducedMotion = true/);
   assert.match(html, /\.approach-card:hover\\{transform:none;box-shadow:none\\}/);
 });
+
+
+test('new learning sections cover topics, session flow and learning tools', () => {
+  for (const id of ['learn','inside-session','toolkit']) assert.match(html, new RegExp('id="' + id + '"'));
+  for (const topic of ['Algebra','Advanced Math','Problem Solving &amp; Data Analysis','Geometry &amp; Trigonometry']) assert.ok(html.includes(topic));
+  assert.match(html, /Find the gap/);
+  assert.match(html, /Practise together/);
+  assert.match(html, /Desmos/);
+  assert.match(html, /Guided practice/);
+  assert.match(html, /Lesson notes &amp; worksheets/);
+});
+
+test('starting point choices are interactive and add context to the enquiry', () => {
+  assert.match(html, /id="starting-point"/);
+  assert.match(html, /data-start-level="Build my foundations"/);
+  assert.match(html, /data-start-level="Strengthen my skills"/);
+  assert.match(html, /data-start-level="Challenge myself"/);
+  assert.match(html, /Starting point: ' \+ level/);
+  assert.match(html, /Added to your enquiry:/);
+});
+
+test('teaching preview includes an original SAT-style question and expandable explanation', () => {
+  assert.match(html, /id="teaching-preview"/);
+  assert.match(html, /3\(x − 2\) = 2x \+ 7/);
+  assert.match(html, /Correct answer: D/);
+  assert.match(html, /<details class="sample-explanation">/);
+});
+
+test('Free sessions shows Coming soon when selected from the section or booking form', () => {
+  assert.match(html, /id="free-sessions"/);
+  assert.match(html, /id="free-session-select"/);
+  assert.match(html, /id="free-session-coming" hidden/);
+  assert.match(html, /<option>Free sessions<\/option>/);
+  assert.match(html, /id="free-session-form-note" hidden/);
+  assert.match(html, /bookingTypeSelect\.value === 'Free sessions'/);
+  assert.match(html, /showFreeSessionStatus\(true\)/);
+  assert.match(html, /if \(selectedEnquiry === 'Free sessions'\)/);
+  assert.match(html, /Please let me know when the free sessions programme is available/);
+});
+
+test('new sections are linked from desktop and mobile navigation', () => {
+  assert.match(html, /href="#learn">Learning<\/a>/);
+  assert.match(html, /href="#free-sessions">Free sessions<\/a>/);
+  assert.match(html, /href="#inside-session">Inside a session<\/a>/);
+  assert.match(html, /href="#toolkit">Learning toolkit<\/a>/);
+});
