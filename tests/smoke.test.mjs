@@ -37,7 +37,7 @@ test('email and WhatsApp actions are available', () => {
   assert.match(html, /id="send-email"/);
   assert.match(html, /id="send-whatsapp"/);
   assert.match(html, /omargadallah1142010@gmail\.com/);
-  assert.match(html, /wa\.me\/201551778733/);
+  assert.match(html, /wa\.me\/201025715445/);
 });
 test('generated enquiry opens with learner-focused wording', () => {
   assert.match(html, /I’m interested in learning with you and would like to work on my SAT goals/);
@@ -80,7 +80,7 @@ test('learner does not choose the session appointment time in the form', () => {
   assert.match(html, /Omar will share available session times/);
 });
 test('WhatsApp and Gmail actions prepare working links with visible fallbacks', () => {
-  assert.match(html, /https:\/\/wa\.me\/201551778733\?text=/);
+  assert.match(html, /https:\/\/wa\.me\/201025715445\?text=/);
   assert.match(html, /https:\/\/mail\.google\.com\/mail\/\?view=cm/);
   assert.match(html, /mailto:omargadallah1142010@gmail\.com/);
   assert.match(html, /draft-whatsapp-link/);
