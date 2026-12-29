@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fc">
+<meta name="theme-color" content="#f7f4ec">
 <meta name="description" content="ScoreCraft with Omar Hany Mohamed. SAT Math tutoring built around clarity, strategy and confidence. Official SAT Math score: 770.">
 <meta property="og:title" content="ScoreCraft — SAT tutoring with Omar">
 <meta property="og:description" content="Build understanding. Practice with purpose. Make every SAT point count.">
@@ -66,7 +66,57 @@ html{scroll-padding-top:82px}body{font-family:"DM Sans",Arial,sans-serif;font-si
 .form-card{border:1px solid #d8dce2;border-radius:8px;box-shadow:none;padding:27px}.form-top h3{font:700 20px "DM Sans",Arial,sans-serif}.form-top small{color:var(--blue)}
 .field input,.field select,.field textarea{border-radius:6px;font-size:13px;padding:12px}.choice{border-radius:6px}
 .consent,.privacy-hint,.guard-note{font-size:10px}.footer{padding:40px 0 20px}.footer-top{gap:28px}.footer-bottom{font-size:10px}
-.reveal,.reveal.visible{opacity:1!important;transform:none!important;transition:none!important}.backtop{border-radius:6px;box-shadow:none}
+
+/* Gentle on-scroll reveal: subtle movement, no zoom or spring effects. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 680ms ease,
+    transform 680ms cubic-bezier(.2, .65, .25, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.approach-card {
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+.approach-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--blue) 24%, var(--line));
+  box-shadow: none;
+}
+.program-card, .quote {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.program-card:hover, .quote:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--blue) 28%, var(--line));
+  box-shadow: 0 12px 24px rgba(19, 43, 75, .06);
+}
+.btn {
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(19, 43, 75, .10);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.visible {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+  .approach-card, .program-card, .quote, .btn {
+    transition: none !important;
+  }
+  .approach-card:hover, .program-card:hover, .quote:hover, .btn:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}.backtop{border-radius:6px;box-shadow:none}
 @media(max-width:900px){.container{width:min(100% - 44px,720px)}.hero-grid{grid-template-columns:1fr .9fr;gap:32px}.hero h1{font-size:clamp(47px,6vw,66px)}.hero-photo img{height:410px}}
 @media(max-width:650px){.container{width:min(100% - 34px,520px)}.nav{height:68px}.hero{padding:38px 0 36px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(48px,13vw,65px)}.lead{font-size:15px;margin:20px 0 24px}.hero-actions{align-items:flex-start;gap:16px}.hero-credentials{gap:9px 12px;margin-top:24px}.hero-credentials span+span{padding-left:12px}.hero-photo img{height:420px}.stats{padding:17px 0 13px}.stats-grid{grid-template-columns:1fr 1fr;gap:14px}.stats-grid .stat:last-child{grid-column:1/-1}.stat strong{font-size:22px}.section{padding:64px 0}.approach-grid{grid-template-columns:1fr}.approach-card,.approach-card+.approach-card{border:0;border-top:1px solid var(--line);padding:21px 0}.booking{padding:64px 0}.form-card{padding:20px}.footer-top{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column;gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -306,7 +356,7 @@ html{scroll-padding-top:82px}body{font-family:"DM Sans",Arial,sans-serif;font-si
     });
   }
 
-  const reducedMotion = true; // Keep the editorial layout still and unobtrusive.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -316,33 +366,36 @@ html{scroll-padding-top:82px}body{font-family:"DM Sans",Arial,sans-serif;font-si
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.section,.approach-card,.program-card,.quote,.step,.hero-grid>div').forEach((element) => {
-      element.classList.add('reveal');
-      observer.observe(element);
-    });
-  }
-
-  if (!reducedMotion && window.matchMedia('(pointer:fine)').matches) {
-    document.querySelectorAll('.btn').forEach((button) => {
-      button.addEventListener('pointermove', (event) => {
-        const rect = button.getBoundingClientRect();
-        const x = (event.clientX - rect.left - rect.width / 2) / rect.width;
-        const y = (event.clientY - rect.top - rect.height / 2) / rect.height;
-        button.style.transform = 'translate(' + x * 7 + 'px,' + y * 5 + 'px)';
-      });
-      button.addEventListener('pointerleave', () => { button.style.transform = ''; });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -48px 0px'
     });
 
-    document.querySelectorAll('.approach-card,.program-card,.quote').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = 'perspective(900px) rotateX(' + (-y * 3) + 'deg) rotateY(' + (x * 3) + 'deg) translateY(-3px)';
+    const revealGroups = [
+      '.hero-copy .eyebrow, .hero-copy h1, .hero-copy .lead, .hero-copy .hero-actions, .hero-credentials, .hero-photo',
+      '.stats-grid .stat',
+      '#about .about-grid > div',
+      '#approach .heading-row > *',
+      '#approach .approach-card',
+      '#programs .heading-row > *',
+      '#programs .program-card',
+      '#reviews .heading-row > *',
+      '#reviews .quote',
+      '.process .step',
+      '#faq .faq-grid > div:first-child',
+      '#faq .faq-grid > div:last-child details',
+      '.booking-copy > *',
+      '.form-card',
+      '.footer-top > *'
+    ];
+
+    revealGroups.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((element, index) => {
+        if (element.classList.contains('reveal')) return;
+        element.classList.add('reveal');
+        element.style.setProperty('--reveal-delay', Math.min(index, 4) * 65 + 'ms');
+        observer.observe(element);
       });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
     });
   }
 
@@ -353,11 +406,5 @@ html{scroll-padding-top:82px}body{font-family:"DM Sans",Arial,sans-serif;font-si
     }, { passive: true });
   }
 
-  if (window.matchMedia('(pointer:fine)').matches) {
-    document.addEventListener('pointermove', (event) => {
-      document.documentElement.style.setProperty('--mx', event.clientX + 'px');
-      document.documentElement.style.setProperty('--my', event.clientY + 'px');
-    }, { passive: true });
-  }
 })();
 </script></body></html>
