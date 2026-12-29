@@ -51,3 +51,18 @@ test('local visual assets and Pages workflow exist', () => {
   assert.ok(existsSync(new URL('../assets/favicon.svg', import.meta.url)));
   assert.ok(existsSync(new URL('../.github/workflows/pages.yml', import.meta.url)));
 });
+
+test('SAT Math score input stays disabled unless SAT was taken', () => {
+  assert.match(html, /scoreInput\\.disabled=true/);
+  assert.match(html, /scoreInput\\.disabled=!yes/);
+  assert.match(html, /scoreInput\\.required=yes/);
+});
+test('learner does not choose the session appointment time in the form', () => {
+  assert.doesNotMatch(html, /Preferred days \/ times|id="availability"|name="availability"/);
+  assert.match(html, /Omar will suggest available times/);
+});
+test('contact actions keep manual fallback links available', () => {
+  assert.match(html, /draft-whatsapp-link/);
+  assert.match(html, /draft-email-link/);
+  assert.match(html, /window\\.open\\(waLink\\.href/);
+});
