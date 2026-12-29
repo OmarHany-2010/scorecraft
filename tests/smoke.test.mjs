@@ -88,3 +88,22 @@ test('WhatsApp and Gmail actions prepare working links with visible fallbacks', 
   assert.match(html, /openInNewTab\(links\.whatsapp\)/);
   assert.match(html, /openInNewTab\(links\.gmail\)/);
 });
+
+test('mobile navigation is an accessible slide-out sidebar', () => {
+  assert.match(html, /class="nav-backdrop" id="nav-backdrop"/);
+  assert.match(html, /class="mobile-nav" id="mobile-nav"[^>]*aria-hidden="true" hidden/);
+  assert.match(html, /\.mobile-nav\{position:fixed;top:78px;right:0;bottom:0/);
+  assert.match(html, /id="mobile-nav-close"/);
+  assert.match(html, /function setMobileNav\(isOpen, restoreFocus = false\)/);
+  assert.match(html, /event\.key === 'Escape'/);
+  assert.match(html, /backdrop\.addEventListener\('click'/);
+  assert.match(html, /mobile\.inert = true/);
+});
+
+test('Free Session opens its own page in the current tab', () => {
+  assert.match(html, /href="free-session\.html"/);
+  assert.doesNotMatch(html, /href="free-session\.html"[^>]*target=/);
+  const freeSession = readFileSync(new URL('../free-session.html', import.meta.url), 'utf8');
+  assert.match(freeSession, /Coming Soon/i);
+  assert.match(freeSession, /href="index\.html"/);
+});
