@@ -107,3 +107,12 @@ test('Free Session opens its own page in the current tab', () => {
   assert.match(freeSession, /Coming Soon/i);
   assert.match(freeSession, /href="index\.html"/);
 });
+
+test('mobile navigation initializes even when booking form elements are unavailable', () => {
+  const menuInit = html.indexOf("const menu = $('#menu-toggle')");
+  const formGuard = html.indexOf("if (form && status && scoreField && scoreInput)");
+  const formLogic = html.indexOf("function setSatTaken(value)");
+  assert.ok(menuInit > -1 && formGuard > -1 && formLogic > -1);
+  assert.ok(menuInit < formGuard);
+  assert.doesNotMatch(html, /if \(!form \|\| !status \|\| !scoreField \|\| !scoreInput\) return;/);
+});
