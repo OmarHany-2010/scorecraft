@@ -48,9 +48,11 @@ test('policies cover privacy, terms, refunds and cookies', () => {
   for (const id of ['privacy','terms','refund','cookies']) assert.match(policies, new RegExp('id="' + id + '"'));
 });
 test('inline JavaScript parses before browser event handlers can run', () => {
-  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
-  assert.equal(scripts.length, 1);
-  assert.doesNotThrow(() => new vm.Script(scripts[0]));
+  const scriptStart = html.indexOf('<script>');
+  const scriptEnd = html.indexOf('</script>', scriptStart);
+  assert.ok(scriptStart >= 0 && scriptEnd > scriptStart);
+  const script = html.slice(scriptStart + '<script>'.length, scriptEnd);
+  assert.doesNotThrow(() => new vm.Script(script));
 });
 
 test('local visual assets and Pages workflow exist', () => {
@@ -71,7 +73,7 @@ test('SAT Math score field is hidden by default and only enabled after Yes', () 
 });
 test('learner does not choose the session appointment time in the form', () => {
   assert.doesNotMatch(html, /Preferred days \/ times|id="availability"|name="availability"/);
-  assert.match(html, /Omar will suggest available times/);
+  assert.match(html, /Omar will share available session times/);
 });
 test('WhatsApp and Gmail actions prepare working links with visible fallbacks', () => {
   assert.match(html, /https:\/\/wa\.me\/201551778733\?text=/);
