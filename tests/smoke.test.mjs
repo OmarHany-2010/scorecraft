@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import { readFileSync, existsSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -46,23 +47,38 @@ test('form messages are composed locally and no analytics sdk is included', () =
 test('policies cover privacy, terms, refunds and cookies', () => {
   for (const id of ['privacy','terms','refund','cookies']) assert.match(policies, new RegExp('id="' + id + '"'));
 });
+test('inline JavaScript parses before browser event handlers can run', () => {
+  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+  assert.equal(scripts.length, 1);
+  assert.doesNotThrow(() => new vm.Script(scripts[0]));
+});
+
 test('local visual assets and Pages workflow exist', () => {
   assert.ok(existsSync(new URL('../assets/omar-hany-portrait.webp', import.meta.url)));
   assert.ok(existsSync(new URL('../assets/favicon.svg', import.meta.url)));
   assert.ok(existsSync(new URL('../.github/workflows/pages.yml', import.meta.url)));
 });
 
-test('SAT Math score input stays disabled unless SAT was taken', () => {
-  assert.ok(html.includes("scoreInput.disabled=true"));
-  assert.ok(html.includes("scoreInput.disabled=!yes"));
-  assert.ok(html.includes("scoreInput.required=yes"));
+test('SAT Math score field is hidden by default and only enabled after Yes', () => {
+  assert.match(html, /\.field\[hidden\]\s*\{\s*display:none!important\s*\}/);
+  assert.match(html, /function setSatTaken\(value\)/);
+  assert.match(html, /const isTaken = value === 'Yes'/);
+  assert.match(html, /scoreField\.hidden = !isTaken/);
+  assert.match(html, /scoreInput\.disabled = !isTaken/);
+  assert.match(html, /scoreInput\.required = isTaken/);
+  assert.match(html, /if \(!isTaken\) scoreInput\.value = ''/);
+  assert.match(html, /if \(satTaken === 'Yes'\)[\s\S]*SAT Math score:/);
 });
 test('learner does not choose the session appointment time in the form', () => {
   assert.doesNotMatch(html, /Preferred days \/ times|id="availability"|name="availability"/);
   assert.match(html, /Omar will suggest available times/);
 });
-test('contact actions keep manual fallback links available', () => {
+test('WhatsApp and Gmail actions prepare working links with visible fallbacks', () => {
+  assert.match(html, /https:\/\/wa\.me\/201551778733\?text=/);
+  assert.match(html, /https:\/\/mail\.google\.com\/mail\/\?view=cm/);
+  assert.match(html, /mailto:omargadallah1142010@gmail\.com/);
   assert.match(html, /draft-whatsapp-link/);
   assert.match(html, /draft-email-link/);
-  assert.ok(html.includes("window.open(waLink.href"));
+  assert.match(html, /openInNewTab\(links\.whatsapp\)/);
+  assert.match(html, /openInNewTab\(links\.gmail\)/);
 });
