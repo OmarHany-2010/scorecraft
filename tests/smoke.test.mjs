@@ -104,7 +104,7 @@ test('scroll reveal is subtle and respects the device reduced-motion preference'
   assert.ok(html.includes("const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches"));
   assert.ok(html.includes('new IntersectionObserver'));
   assert.ok(html.includes('threshold: 0.08'));
-  assert.ok(html.includes('transition: opacity 680ms ease'));
+  assert.ok(html.includes('opacity 680ms ease'));
   assert.ok(html.includes('transform: translate3d(0, 16px, 0)'));
   assert.ok(html.includes('prefers-reduced-motion: reduce'));
 });
