@@ -39,6 +39,10 @@ test('email and WhatsApp actions are available', () => {
   assert.match(html, /omargadallah1142010@gmail\.com/);
   assert.match(html, /wa\.me\/201551778733/);
 });
+test('generated enquiry opens with learner-focused wording', () => {
+  assert.match(html, /I’m interested in learning with you and would like to work on my SAT goals/);
+  assert.doesNotMatch(html, /I’m interested in SAT tutoring/);
+});
 test('form messages are composed locally and no analytics sdk is included', () => {
   assert.match(html, /new FormData\(form\)/);
   assert.match(html, /does not store form entries|not stored by this website/);
