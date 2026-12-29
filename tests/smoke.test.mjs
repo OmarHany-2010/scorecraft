@@ -88,3 +88,19 @@ test('WhatsApp and Gmail actions prepare working links with visible fallbacks', 
   assert.match(html, /openInNewTab\(links\.whatsapp\)/);
   assert.match(html, /openInNewTab\(links\.gmail\)/);
 });
+
+
+test('refreshed homepage uses a simple tutor-led hero', () => {
+  assert.match(html, /SAT Math,<br><em>explained clearly\\.<\\/em>/);
+  assert.match(html, /class="hero-photo"/);
+  assert.match(html, /class="hero-credentials"/);
+  assert.doesNotMatch(html, /class="float-card score-card"/);
+});
+test('ScoreCraft header and footer use the single-letter brand mark', () => {
+  assert.match(html, /brand-mark" aria-hidden="true">S<\\/span>/);
+});
+test('refreshed visual system uses a warm neutral palette and reduces motion effects', () => {
+  assert.match(html, /--bg:#f7f4ec/);
+  assert.match(html, /const reducedMotion = true/);
+  assert.match(html, /\.approach-card:hover\\{transform:none;box-shadow:none\\}/);
+});
