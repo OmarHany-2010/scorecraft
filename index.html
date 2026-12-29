@@ -68,7 +68,6 @@ body.nav-open{overflow:hidden}.theme-btn,.menu-btn{width:40px;height:40px;border
   const scoreField = $('#score-field');
   const scoreInput = $('#math-score');
 
-  if (!form || !status || !scoreField || !scoreInput) return;
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -152,6 +151,7 @@ body.nav-open{overflow:hidden}.theme-btn,.menu-btn{width:40px;height:40px;border
     });
   }
 
+  if (form && status && scoreField && scoreInput) {
   function setSatTaken(value) {
     const isTaken = value === 'Yes';
     scoreField.hidden = !isTaken;
@@ -280,6 +280,8 @@ body.nav-open{overflow:hidden}.theme-btn,.menu-btn{width:40px;height:40px;border
         : 'Your Gmail draft is ready. Pop-ups may be blocked, so use the email link below to open your mail app.';
       if (!opened) emailFallback.focus();
     });
+  }
+
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
