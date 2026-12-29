@@ -438,15 +438,21 @@ html{scroll-padding-top:82px}body{font-family:"DM Sans",Arial,sans-serif;font-si
       messageLines.push('SAT Math score: Not taken yet');
     }
 
+    const selectedEnquiry = data.get('bookingType');
     messageLines.push(
       'Preferred format: ' + data.get('format'),
-      'Enquiry: ' + data.get('bookingType'),
+      'Enquiry: ' + selectedEnquiry,
       'Preferred platform: ' + data.get('platform'),
       'Scheduling: I will discuss available times with Omar.',
       'Additional notes: ' + (data.get('notes') || 'None'),
-      '',
-      'Please confirm the session duration, available times, format and full price before booking.'
+      ''
     );
+
+    if (selectedEnquiry === 'Free sessions') {
+      messageLines.push('Please let me know when the free sessions programme is available.');
+    } else {
+      messageLines.push('Please confirm the session duration, available times, format and full price before booking.');
+    }
 
     return messageLines.join('\n');
   }
