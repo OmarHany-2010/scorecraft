@@ -90,6 +90,9 @@ test('WhatsApp and Gmail actions prepare working links with visible fallbacks', 
 });
 
 test('mobile navigation is an accessible slide-out sidebar', () => {
+  // Keep fixed drawer and backdrop outside the filtered sticky header,
+  // which otherwise becomes the containing block for fixed descendants.
+  assert.match(html, /<\/header><nav class="mobile-nav"/);
   assert.match(html, /class="nav-backdrop" id="nav-backdrop"/);
   assert.match(html, /class="mobile-nav" id="mobile-nav"[^>]*aria-hidden="true" hidden/);
   assert.match(html, /\.mobile-nav\{position:fixed;top:78px;right:0;bottom:0/);
