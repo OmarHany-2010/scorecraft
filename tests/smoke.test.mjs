@@ -91,25 +91,25 @@ test('WhatsApp and Gmail actions prepare working links with visible fallbacks', 
 
 
 test('refreshed homepage uses a simple tutor-led hero', () => {
-  assert.match(html, /SAT Math,<br><em>explained clearly\\.<\\/em>/);
-  assert.match(html, /class="hero-photo"/);
-  assert.match(html, /class="hero-credentials"/);
+  assert.ok(html.includes('SAT Math,<br><em>explained clearly.</em>'));
+  assert.ok(html.includes('class="hero-photo"'));
+  assert.ok(html.includes('class="hero-credentials"'));
   assert.doesNotMatch(html, /class="float-card score-card"/);
 });
 test('ScoreCraft header and footer use the single-letter brand mark', () => {
-  assert.match(html, /brand-mark" aria-hidden="true">S<\\/span>/);
+  assert.ok(html.includes('brand-mark" aria-hidden="true">S</span>'));
 });
 test('scroll reveal is subtle and respects the device reduced-motion preference', () => {
-  assert.match(html, /--bg:#f7f4ec/);
-  assert.match(html, /const reducedMotion = window\\.matchMedia\\('\(prefers-reduced-motion: reduce\\)'\\)\\.matches/);
-  assert.match(html, /new IntersectionObserver/);
-  assert.match(html, /threshold: 0\\.08/);
-  assert.match(html, /transition: opacity 680ms ease/);
-  assert.match(html, /transform: translate3d\\(0, 16px, 0\\)/);
-  assert.match(html, /prefers-reduced-motion: reduce/);
+  assert.ok(html.includes('--bg:#f7f4ec'));
+  assert.ok(html.includes("const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches"));
+  assert.ok(html.includes('new IntersectionObserver'));
+  assert.ok(html.includes('threshold: 0.08'));
+  assert.ok(html.includes('transition: opacity 680ms ease'));
+  assert.ok(html.includes('transform: translate3d(0, 16px, 0)'));
+  assert.ok(html.includes('prefers-reduced-motion: reduce'));
 });
 test('hover details stay restrained without tilt or cursor-follow effects', () => {
-  assert.match(html, /transform:translateY\\(-3px\\)/);
-  assert.match(html, /\\.program-card:hover, \\.quote:hover/);
-  assert.doesNotMatch(html, /perspective\\(900px\\)|pointermove/);
+  assert.ok(html.includes('transform:translateY(-3px)'));
+  assert.ok(html.includes('.program-card:hover, .quote:hover'));
+  assert.doesNotMatch(html, /perspective\(900px\)|pointermove/);
 });
