@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const policies = readFileSync(new URL('../policies.html', import.meta.url), 'utf8');
+const freeSessions = readFileSync(new URL('../free-sessions.html', import.meta.url), 'utf8');
 
 test('homepage is English and defaults to light theme', () => {
   assert.match(html, /<html lang="en" data-theme="light">/);
@@ -100,10 +101,10 @@ test('refreshed homepage uses a simple tutor-led hero', () => {
 test('ScoreCraft header and footer use the single-letter brand mark', () => {
   assert.ok(html.includes('brand-mark" aria-hidden="true">S</span>'));
 });
-test('refreshed visual system uses a warm neutral palette and the original low-motion styling', () => {
-  assert.ok(html.includes('--bg:#f7f4ec'));
+test('homepage uses the original blue-and-white visual system', () => {
+  assert.ok(html.includes('--bg:#f5f7fc'));
+  assert.ok(html.includes('--blue:#315efb'));
   assert.ok(html.includes('const reducedMotion = true'));
-  assert.ok(html.includes('.approach-card:hover{transform:none;box-shadow:none}'));
 });
 
 test('new learning sections cover topics, session flow and learning tools', () => {
@@ -128,14 +129,14 @@ test('sample SAT question section is not displayed', () => {
   assert.ok(!html.includes('class="sample-question"'));
 });
 
-test('Free sessions shows Coming soon when selected from the section or booking form', () => {
-  for (const item of ['id="free-sessions"','id="free-session-select"','id="free-session-coming" hidden','<option>Free sessions</option>','id="free-session-form-note" hidden']) assert.ok(html.includes(item));
-  assert.ok(html.includes("bookingTypeSelect.value === 'Free sessions'"));
-  assert.ok(html.includes('showFreeSessionStatus(true)'));
-  assert.ok(html.includes("if (selectedEnquiry === 'Free sessions')"));
-  assert.ok(html.includes('Please let me know when the free sessions programme is available'));
+test('Free sessions has its own page and is marked Coming soon', () => {
+  assert.ok(!html.includes('id="free-sessions"'));
+  assert.ok(!html.includes('<option>Free sessions</option>'));
+  assert.ok(freeSessions.includes('Coming soon'));
+  assert.ok(freeSessions.includes('Get updates on WhatsApp'));
+  assert.ok(freeSessions.includes('href="index.html"'));
 });
 
 test('new sections are linked from desktop and mobile navigation', () => {
-  for (const link of ['href="#learn">Learning</a>','href="#free-sessions">Free sessions</a>','href="#inside-session">Inside a session</a>','href="#toolkit">Learning toolkit</a>']) assert.ok(html.includes(link));
+  for (const link of ['href="#learn">Learning</a>','href="free-sessions.html">Free sessions</a>','href="#inside-session">Inside a session</a>','href="#toolkit">Learning toolkit</a>']) assert.ok(html.includes(link));
 });
