@@ -99,8 +99,17 @@ test('refreshed homepage uses a simple tutor-led hero', () => {
 test('ScoreCraft header and footer use the single-letter brand mark', () => {
   assert.match(html, /brand-mark" aria-hidden="true">S<\\/span>/);
 });
-test('refreshed visual system uses a warm neutral palette and reduces motion effects', () => {
+test('scroll reveal is subtle and respects the device reduced-motion preference', () => {
   assert.match(html, /--bg:#f7f4ec/);
-  assert.match(html, /const reducedMotion = true/);
-  assert.match(html, /\.approach-card:hover\\{transform:none;box-shadow:none\\}/);
+  assert.match(html, /const reducedMotion = window\\.matchMedia\\('\(prefers-reduced-motion: reduce\\)'\\)\\.matches/);
+  assert.match(html, /new IntersectionObserver/);
+  assert.match(html, /threshold: 0\\.08/);
+  assert.match(html, /transition: opacity 680ms ease/);
+  assert.match(html, /transform: translate3d\\(0, 16px, 0\\)/);
+  assert.match(html, /prefers-reduced-motion: reduce/);
+});
+test('hover details stay restrained without tilt or cursor-follow effects', () => {
+  assert.match(html, /transform:translateY\\(-3px\\)/);
+  assert.match(html, /\\.program-card:hover, \\.quote:hover/);
+  assert.doesNotMatch(html, /perspective\\(900px\\)|pointermove/);
 });
