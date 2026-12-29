@@ -121,11 +121,11 @@ test('starting point choices are interactive and add context to the enquiry', ()
   assert.ok(html.includes('Added to your enquiry:'));
 });
 
-test('teaching preview includes an original SAT-style question and expandable explanation', () => {
-  assert.ok(html.includes('id="teaching-preview"'));
-  assert.ok(html.includes('3(x − 2) = 2x + 7'));
-  assert.ok(html.includes('Correct answer: D'));
-  assert.ok(html.includes('<details class="sample-explanation">'));
+test('sample SAT question section is not displayed', () => {
+  assert.ok(!html.includes('id="teaching-preview"'));
+  assert.ok(!html.includes('3(x − 2) = 2x + 7'));
+  assert.ok(!html.includes('Correct answer: D'));
+  assert.ok(!html.includes('class="sample-question"'));
 });
 
 test('Free sessions shows Coming soon when selected from the section or booking form', () => {
